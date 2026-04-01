@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Contactos registrados (JSON)</h2>
+
+<pre id="resultado"></pre>
+
+<br>
+
+<a href="{{ url_for('contacto') }}" class="btn-regresar">⬅ Regresar</a>
+
+<script>
+
+fetch("/api/contactos")
+.then(response => response.json())
+.then(data => {
+
+document.getElementById("resultado").textContent =
+JSON.stringify(data,null,4)
+
+})
+
+</script>
+
+{% endblock %}

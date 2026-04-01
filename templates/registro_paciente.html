@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Registro de Paciente</h2>
+
+<form method="POST">
+
+<input type="text" name="nombre" placeholder="Nombre" required>
+
+<input type="text" name="ap" placeholder="Apellido Paterno" required>
+
+<input type="text" name="am" placeholder="Apellido Materno" required>
+
+<input type="number" name="edad" placeholder="Edad" required>
+
+<input type="email" name="correo" placeholder="Correo" required>
+
+<input type="text" name="telefono" placeholder="Teléfono" required>
+
+<button type="submit">Registrar</button>
+
+</form>
+
+<br>
+
+<a href="{{ url_for('index') }}" class="btn-regresar">⬅ Regresar al inicio</a>
+
+{% endblock %}

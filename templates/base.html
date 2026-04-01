@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sistema de Salud</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Sistema de Salud</h1>
+
+<nav>
+
+<a href="{{ url_for('index') }}">Inicio</a>
+<a href="{{ url_for('paciente') }}">Registro Paciente</a>
+<a href="{{ url_for('medico') }}">Registro Médico</a>
+<a href="{{ url_for('contacto') }}">Contacto</a>
+<a href="{{ url_for('mapa') }}">Ubicación</a>
+
+</nav>
+
+</header>
+
+<div class="contenedor">
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+
+<div class="mensaje">
+
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+
+</div>
+
+{% endif %}
+{% endwith %}
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</body>
+</html>

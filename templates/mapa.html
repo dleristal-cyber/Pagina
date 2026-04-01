@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 style="text-align:center;">📍 Mi Ubicación</h1>
+
+<div style="text-align:center;">
+    <button onclick="obtenerUbicacion()">Mostrar mi ubicación</button>
+    <p id="resultado"></p>
+</div>
+
+<div id="map" style="height:450px; width:80%; margin:20px auto; border-radius:10px;"></div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+let map;
+let marker;
+let circle;
+
+function obtenerUbicacion(){
+
+    if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition(function(pos){
+
+            const lat = pos.coords.latitude;
+            const lon = pos.coords.longitude;
+            const acc = pos.coords.accuracy;
+
+            document.getElementById("resultado").innerHTML =
+            "Latitud: " + lat +
+            "<br>Longitud: " + lon +
+            "<br>Precisión: " + acc + " metros";
+
+            if(!map){
+
+                map = L.map('map').setView([lat, lon], 16);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+                    maxZoom:19
+                }).addTo(map);
+
+            }else{
+
+                map.setView([lat,lon],16);
+
+            }
+
+            if(marker){
+                marker.setLatLng([lat,lon]);
+            }else{
+                marker = L.marker([lat,lon]).addTo(map)
+                .bindPopup("Estás aquí 📍")
+                .openPopup();
+            }
+
+            if(circle){
+                circle.setLatLng([lat,lon]).setRadius(acc);
+            }else{
+                circle = L.circle([lat,lon],{
+                    radius:acc,
+                    color:'blue',
+                    fillColor:'#30a7ff',
+                    fillOpacity:0.2
+                }).addTo(map);
+            }
+
+            fetch("/api/geolocalizacion",{
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    latitud:lat,
+                    longitud:lon
+                })
+            });
+
+        },
+        function(){
+            alert("Debes activar los permisos de ubicación");
+        },
+        {
+            enableHighAccuracy:true
+        });
+
+    }else{
+        alert("Tu navegador no soporta geolocalización");
+    }
+
+}
+
+</script>
+
+<a href="{{ url_for('index') }}" class="btn-regresar">⬅ Regresar al inicio</a>
+
+{% endblock %}
